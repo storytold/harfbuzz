@@ -2641,7 +2641,13 @@ struct hb_scalar_cache_t
 {
   private:
   static constexpr unsigned STATIC_LENGTH = 128;
+#ifdef __clang__
+  /* The MSVC runtime's NAN is INFINITY * 0 with an INFINITY that overflows on purpose; clang-cl refuses that in a
+   * constant expression. */
+  static constexpr float INVALID = __builtin_nanf ("");
+#else
   static constexpr float INVALID = NAN;
+#endif
 
   public:
   hb_scalar_cache_t () {}
